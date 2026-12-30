@@ -1,0 +1,140 @@
+:root{--ink:#252039;--purple:#5016b5;--soft:#f2edfc;--green:#007361;--line:#e6e3ef}
+body{background:#f7f7fb;color:var(--ink);font-family:system-ui,sans-serif}
+[hidden],#radiusBox[hidden],#cards[hidden],#planner select[hidden],#live #geo[hidden]{display:none!important}
+button,select,strong,b{font:650 15px system-ui,sans-serif}
+button{min-height:44px;justify-content:center}
+header{background:linear-gradient(110deg,#421099,#6015ca);padding-bottom:1px}
+nav{height:96px;border:0}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{width:116px}
+.brand small{display:block;color:#f8ebff;font:700 11px system-ui;letter-spacing:2px;margin-top:2px}
+.brand strong{font:900 25px N;letter-spacing:-.8px}
+#dock{display:flex;gap:5px}
+#dock button{color:#fff;padding:10px 15px;border-radius:14px}
+#dock [aria-pressed=true]{background:white;color:var(--purple)}
+header nav>button{width:44px}
+header form,header form label{margin:0 auto}
+header form,.compact header form{top:25px;margin:-20px auto 0;padding:3px 18px;border:1px solid var(--line);border-radius:16px}
+main,.compact main{padding:44px 0 90px}
+:is(.planning,.realtime) :is(#switcher,#days){display:none}
+#days{display:flex;gap:8px;align-items:stretch}
+#days button{min-width:80px;gap:6px;background:white;border:1px solid var(--line);border-radius:13px;color:#534a68}
+#days button:last-child{min-width:46px;margin-left:auto}
+#days [aria-pressed=true]{color:white;background:var(--purple);border-color:var(--purple)}
+#days b{font-size:16px}
+#switcher{margin:16px 0 12px}
+#switcher #views{display:flex;width:auto;border-radius:13px}
+#switcher #views button{font-size:14px;min-height:36px;padding:5px 12px}
+#switcher #views svg{width:17px}
+#count{font-weight:650}
+#cards{margin-top:0;gap:14px}
+article{padding:14px 18px 16px;gap:6px;cursor:pointer;border-radius:18px;box-shadow:0 3px 10px #27064805;position:relative}
+article:hover{border-color:#bc9ce9}
+article .row{height:28px}
+article .dateTag{font-size:13px;font-weight:700;color:var(--purple)}
+.star,article button.star{background:none;padding:0;width:44px;color:#706287;justify-content:center;margin-right:-8px}
+.star[aria-pressed=true] svg{fill:#d91b64;stroke:#d91b64}
+article h3{font-size:19px;letter-spacing:-.4px}
+article .times{margin:3px 0 8px;gap:15px;color:#635c73}
+article .times strong{font-size:16px;font-weight:750;margin-top:1px;color:#242037}
+article .actions{display:grid;grid-template-columns:1fr 1.15fr;gap:8px}
+.actions button,article .actions .toBlock{font-size:14px;justify-content:center;padding:8px 3px;border-radius:12px;gap:6px}
+.actions svg{width:18px}
+#planner,#live{max-width:690px;margin:0 auto}
+#planner .planBox{padding:20px 22px}
+#planner .planBox label{font:650 15px system-ui;color:#39314b}
+#planner :is(input,select),#live input{border:1px solid #e0d9eb;background:#fbfaff;border-radius:12px}
+#live input{padding:10px 14px}
+#settings{margin:10px 0 14px;border:none;padding:8px 0;color:var(--purple)}
+summary{font:700 16px system-ui;cursor:pointer}
+#blockResults,#suggest{max-height:195px;overflow:auto}
+#blockResults button,#suggest button{display:block;text-align:left;padding:10px;width:100%;border-bottom:1px solid var(--line);font-size:14px}
+#planner p:empty{display:none}
+#planner #useGps{font-size:14px;min-height:40px}
+#planMsg:not(:empty),.hint{padding:14px;border-radius:14px;background:var(--soft);margin:15px 0}
+#planner .journey summary{font-size:19px}
+#planner .journey summary small{font:500 15px system-ui;color:#504766}
+.journey .routeBadges{margin:12px 0}
+.stages{padding:8px 0 0 10px}
+#planner .stages>p{border-left:2px dashed #a595bc;margin:0;padding:16px}
+.ride{position:relative;margin-left:-1px}
+.ride:before,.ride:after{content:'';position:absolute;left:-10px;width:9px;height:9px;border-radius:50%;background:white;border:3px solid var(--route)}
+.ride:before{top:0}.ride:after{bottom:0}
+.fit{padding:7px;color:var(--purple);border-radius:9px}
+#live #geo button{min-height:46px}
+#stopList h3{margin:20px 0 12px;font-size:18px}
+.stopCard{display:flex;align-items:center;background:white;border:1px solid var(--line);border-radius:15px;padding-right:14px;margin:9px 0}
+#live button.station{margin:0;flex:1;min-width:0;font-size:16px}
+#live .routeBadges{gap:4px;margin-bottom:0}
+#live .routeBadges b{font-size:13px}
+#pedMap{height:300px;margin-top:14px;border-radius:15px}
+#live .back,dialog .back{color:var(--purple);font-size:14px;padding:9px 12px}
+aside{z-index:2}
+aside button.close{min-width:44px}
+#originFilter{padding:0 16px}
+#originNote:empty{display:none}
+#originFilter label{justify-content:space-between}
+#radius{max-width:150px}
+#blockRows li{padding:16px;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:8px}
+#blockRows li strong{font-size:15px;text-align:right}
+#blockRows li strong small{display:block;font-weight:400;font-size:12px}
+#blockRows li b{grid-row:1}
+#blockRows li button{min-height:44px;justify-self:stretch;grid-column:2/-1;background:#f5f1fc;border-radius:10px;padding:6px 10px;justify-content:flex-start}
+#blockRows li .pedAction{background:#e6f7f2}
+dialog:has(#originFilter) aside{position:static}
+dialog:has(#originFilter) aside>.back{display:inline-flex;margin-right:6px}
+dialog:has(#originFilter) aside>.back:last-child{color:white;background:var(--purple)}
+#map,#pedMap{isolation:isolate}
+@media(max-width:860px){
+#dock{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);z-index:1800;display:grid;grid-template-columns:1fr 1fr 1.16fr;gap:3px;box-shadow:0 -5px 24px #22003709;padding:7px 6px calc(7px + env(safe-area-inset-bottom))}
+#dock button{display:flex;flex-direction:column;gap:3px;color:#706682;font-size:13px;padding:6px 0}
+#dock button[aria-pressed=true]{color:var(--purple);background:var(--soft)}
+nav{height:80px}.brand{gap:8px}.brand img{width:74px}.brand strong{font-size:21px}.brand small{font-size:10px}
+header form,.compact header form{margin-top:-15px}
+main,.planning main,.realtime main{padding-bottom:calc(106px + env(safe-area-inset-bottom))}
+#days{display:grid;grid-template-columns:1.2fr repeat(5,1fr) 1fr;gap:4px}
+#days button,#days button:last-child{flex-direction:column;gap:0;min-width:0;font-size:12px;padding:4px 0;width:100%}
+#days b{font-size:15px}
+#switcher{margin:10px 0}
+#cards{gap:10px}article{padding:11px 15px 14px;gap:4px}
+#planner .planBox{padding:12px}
+#planner .planBox select{font-size:14px}
+#planner .planBox label{font-size:14px}
+}
+@media(max-width:650px){
+dialog[open]{width:100vw!important;max-width:none;height:100dvh;max-height:100dvh;margin:0;border-radius:0;padding-bottom:env(safe-area-inset-bottom)}
+#journeyMap{height:68dvh}
+#live h2{font-size:23px}
+#live #geo button{font-size:14px}
+}
+.tag{display:inline-block;font-size:12px;color:#006453;background:#d8f7ee;padding:4px 7px;border-radius:8px;margin:3px}
+#planner #useGps{padding:8px 12px;min-height:44px}
+#planner #travelTime{font-variant-numeric:tabular-nums}
+#modal.expanded{max-width:none;max-height:none;height:100dvh;width:100vw!important;border-radius:0}
+#modal.expanded aside p,#modal.expanded .routeBadges{display:none}
+#modal.expanded #journeyMap{height:calc(100dvh - 90px)}
+#planner .journey{scroll-margin-top:15px}
+#planner #goPlan:disabled{opacity:.6}
+#switcher #count{margin:0}
+#blockRows li span{overflow-wrap:anywhere}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:375px){#dock button{font-size:12px}.brand strong{font-size:18px}#planner .planBox label{font-size:13px}#days button{font-size:11px}}
+#journeyEnds{position:relative;padding:0 48px 16px 0;border-bottom:1px solid #ebe7f1;margin-bottom:15px}
+.endBox{position:relative;padding-left:23px}
+.endBox+.endBox{margin-top:15px}
+.endBox:before{content:"";position:absolute;top:3px;left:0;border:3px solid #5819b9;width:8px;height:8px;border-radius:100%}
+.endBox+.endBox:before{background:#007361;border-color:#007361;border-radius:3px}
+.endBox:first-child:after{content:"";position:absolute;top:20px;bottom:-14px;left:6px;border-left:2px dotted #c9bce3}
+#invert{position:absolute;right:-4px;top:calc(50% - 28px);width:44px;background:#efeaff;border-radius:12px;color:#5219aa}
+.endBox button{font-size:14px;color:#5517ad}
+#planner .endBox input{font-size:15px}
+#planner #useGps{margin-top:5px;background:transparent;padding:0}
+.matches{max-height:200px;overflow:auto}
+.matches button,.editEnd{width:100%;display:block;text-align:left;padding:9px 5px;border-bottom:1px solid #e8e3ef;overflow-wrap:anywhere}
+.endBox .editEnd{background:#faf9fe;border:1px solid #ded9e9;border-radius:12px;padding:10px;display:flex;justify-content:space-between;color:#29233b;font-size:19px}
+.endBox small,.planBox>small{display:block;color:#605973;font:13px/1.4 system-ui;margin-top:4px}
+#planner .endBox select{background:#f2ebff;color:#5517ad;font-weight:bold}
+#planner #exact{display:inline;width:20px;height:20px;vertical-align:middle;margin:0}
+#planner #exactRow{line-height:1.6}
+#planner .walking{border-color:#8ec9b9}
+.walking summary{color:#006851}

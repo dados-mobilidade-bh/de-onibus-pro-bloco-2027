@@ -1,0 +1,66 @@
+nav strong{letter-spacing:-.6px}article .times{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:#645979}article .times strong{color:#291451;font-size:17px;display:block}
+#views{margin:0;width:260px;background:#ebe4fa}#views svg{width:18px}#map{height:clamp(390px,67dvh,760px);border-radius:20px;background:#ebeaf3;isolation:isolate}#map[hidden],#cards[hidden],#notice[hidden]{display:none}#notice{margin:16px 0;font-size:14px}#notice b{color:#591eb9}
+.cluster,.pin{display:grid;place-items:center;background:#5716bb;border:3px solid white;color:white;border-radius:50%;font:900 15px N;box-shadow:0 2px 8px #30135755}.pin{background:#d51662;border-radius:50% 50% 50% 0;transform:rotate(-45deg)}.pin:after{content:'';background:white;width:8px;height:8px;border-radius:50%}.leaflet-popup-content{font:14px/1.5 Arial;color:#291451}.leaflet-popup-content button{margin:10px 0 0;font-size:14px;padding:9px 13px}
+li{display:grid;grid-template-columns:auto 1fr auto;gap:7px 12px}li b{grid-row:span 2}li button{grid-column:2/-1;padding:0;color:#5716bb;font-size:14px;justify-self:start}li small{grid-column:2/-1}details{margin:16px;border:1px solid #e3dcf6;border-radius:15px;padding:14px}summary{font:900 17px N;cursor:pointer}summary small{display:block;margin-top:5px;font:14px Arial}.grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.grid span{padding:6px 9px;background:#f1ebff;border-radius:8px;font:900 15px N}.back{padding:7px 10px;border-radius:10px;background:#f2edff;color:#5017ae}.compact section{display:none}.compact form{margin-top:0;top:20px}.compact main{padding-top:44px}
+@media(max-width:600px){nav strong{font-size:17px}nav button{font-size:12px;gap:4px;padding:0}#views{width:195px}#views button{padding:9px 5px;font-size:14px}li{font-size:13px;gap:6px}li b{min-width:48px}#count{font-size:13px}}
+#views{width:min(100%,410px)}#live{padding:10px 0;max-width:760px;margin:auto}#live p{color:#63587b;font-size:14px}.realtime form,.realtime #notice,.realtime #cards,.realtime #map,.realtime #more{display:none!important}.realtime main{padding-top:24px}.realtime #count{display:none}#live input{border:1px solid #d9ccef;border-radius:12px;padding:12px;height:52px;margin:14px 0}#live button.station{width:100%;text-align:left;padding:16px;margin-bottom:7px;border-radius:14px;justify-content:space-between;font-size:17px}#live small{display:block;font:14px Arial;color:#68607c;margin-top:4px}#departures h2{margin-top:15px}#boards ul{background:white;border-radius:16px}#boards h3{margin:22px 0 12px;font-size:18px}#signal{background:#e7defc;border-radius:14px;padding:14px}#boards li strong{font-size:19px}#live footer{font-size:12px}#live footer a{color:inherit}aside .back{margin-top:10px}
+@media(max-width:600px){#views{width:100%}main>.row{flex-wrap:wrap}#count{margin-left:auto}#views button{flex:auto}}
+.realtime #season{display:none}
+
+#views{width:min(100%,470px)}#views button:last-child{flex:1.65;white-space:nowrap}
+#live input{width:100%}#geo:not([hidden]){display:flex;gap:10px;flex-wrap:wrap}#geo button[hidden]{display:none}
+#geo button,.busPanel{padding:12px 16px;border-radius:12px;background:#ede4ff;color:#5017ab;font-size:15px}
+#locate svg{fill:none;stroke:currentColor;stroke-width:2;width:20px;height:20px}
+#geo #locate,.busPanel{background:#5616b9;color:white}#geoStatus:not(:empty){margin:14px 0;font-size:14px}
+.busPanel{display:inline-block;text-decoration:none;margin:0 0 16px;font-weight:bold}
+#live .station span{overflow-wrap:anywhere}#stopList{margin-top:14px}
+@media(max-width:520px){#views button{font-size:14px;padding:10px 5px;gap:4px}#views button svg{width:16px}#views{width:100%}}
+
+#live.inPanel{max-width:1100px}
+#live.inPanel :is(#scope,#lookup,#geo,#geoStatus,#stopList){display:none!important}
+#departures iframe{display:block;width:100%;height:74vh;height:74dvh;min-height:410px;border:none;border-radius:14px;background:#eee9f7}
+#departures a{color:#5616b9}
+
+#originFilter{padding:0 20px 8px}#originFilter .tabs button{font-size:15px;padding:10px 4px}
+#originNote,#radiusBox{font-size:14px;line-height:1.4;color:#625779}
+#radiusBox select{height:auto;width:auto;margin-left:8px;padding:7px 12px;background:#f3eefb;border-radius:9px;color:#491699}
+#blockRows .fromHere{display:block;margin-top:6px;line-height:1.4;font:14px/1.4 Arial;color:#5419ad}
+.fromHere a{color:inherit}.noLines{display:block;background:#f5efff}
+@media(max-height:720px){dialog:has(#originFilter) aside{position:static}}
+
+#blockRows li button{min-height:36px;text-align:left;line-height:1.2}
+#blockRows li .pedAction{color:#006956}
+#blockRows li button svg{flex:none;width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2}
+dialog:has(.nearBoard){width:min(960px,96vw)}
+.nearBoard iframe{display:block;border:0;width:100%;height:64dvh;background:#f3eefb}
+.nearBoard p{padding:0 16px;font-size:14px}
+.nearBoard a{color:#5616b9}
+
+.planning :is(form,#cards,#notice,#map,#more,#count,#season){display:none!important}
+.planning main{padding-top:20px}
+#views{width:min(100%,630px)}
+#views button:nth-child(3){white-space:nowrap;flex:1.7}
+#planner{max-width:750px;margin:22px auto}
+#planner h2{font-size:28px}
+#planner p,#planMsg{font-size:15px;color:#5d5173;line-height:1.45}
+.planBox,#planner .journey{background:white;border:1px solid #e6ddf5;padding:20px;border-radius:20px;margin:16px 0}
+.planBox label{display:block;font:bold 14px Arial;margin:9px 0;color:#412275;min-width:0}
+.planBox select,.planBox input{display:block;width:100%;min-width:0;height:47px;margin-top:6px;background:#f6f2fc;border-radius:10px;padding:0 10px;font:16px Arial;color:#291451}
+.planGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#planner .primary,article .toBlock{display:flex;justify-content:center;background:#5616b9;color:white;border-radius:12px;padding:13px;width:100%}
+#suggest{max-height:210px;overflow:auto}
+#suggest button{padding:12px;width:100%;text-align:left;border-bottom:1px solid #ede6fa;font:15px Arial}
+#planner .back{color:#5616b9;padding:6px 0;text-align:left}
+.routeBadges{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:9px 0;font: bold 15px Arial}
+.routeBadges b{padding:5px 10px;border-radius:8px;font-size:15px}
+.ride{border-left:5px solid var(--route);padding:4px 12px}
+.ride small{display:block;margin:8px 0;color:#685782}
+#planner .change{padding:10px;background:#efe8fe;border-radius:9px;color:#451480}
+#journeyMap{height:55dvh;background:#faf9fd}
+dialog:has(#journeyMap){width:min(94vw,860px)}
+@media(max-width:680px){
+ #views{display:grid;grid-template-columns:1fr 1fr;width:100%}
+ #views button{font-size:15px;min-height:41px}
+ #planner .planBox,#planner .journey{padding:13px}
+ .planGrid{gap:6px}.planBox select{padding:0 3px;font-size:14px}
+}
