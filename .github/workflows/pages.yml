@@ -1,0 +1,54 @@
+name: Publicar aplicativo
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '2-59/5 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  preparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: node scripts/test.mjs && node scripts/test-feed.mjs
+      - name: Atualizar alertas
+        id: feed
+        continue-on-error: true
+        env:
+          ALERTS_URL: ${{ secrets.ALERTS_URL }}
+        run: node scripts/alerts.mjs
+      - name: Registrar falha de coleta
+        if: steps.feed.outcome == 'failure'
+        run: |
+          echo "::warning::Sem atualização GTFS-RT. Consulte a etapa Atualizar alertas."
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then exit 1; fi
+          echo '{"unavailable":true}' > public/alertas.json
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+  publicar:
+    needs: preparar
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Aguardar disponibilidade do pacote
+        run: sleep 8
+      - uses: actions/deploy-pages@v4
+        id: deploy
