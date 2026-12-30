@@ -13,7 +13,7 @@ function validA(a,start,end=start){
 function matchesA(a,{code,stop,leg}){
  const route=refs[code],ids=leg?[leg.from,leg.to]:[stop]
  const when=leg?Date.UTC(2026,1,routeData.params.day,3)/1000:null
- if(!validA(a,leg?when+leg.start:nowA(),leg?when+leg.end:nowA()))return false
+ if(!validA(a,nowA())||!validA(a,leg?when+leg.start:nowA(),leg?when+leg.end:nowA()))return false
  return a.targets.some(t=>{
   if(t.type!=null&&t.type!==3||t.trip||t.start)return false
   if(t.stop&&!ids.includes(t.stop))return false
@@ -28,10 +28,11 @@ function matchesA(a,{code,stop,leg}){
 const fmtA=t=>new Date(t*1000).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})
 function ageA(){return nowA()-(snapshotA?.stamp||0)}
 function statusA(){
- if(!snapshotA||ageA()>600)return 'Alertas indisponíveis. Tente novamente em instantes.'
- return (issueA?'Sem atualização · Última consulta válida ':'Dados de ')+fmtA(snapshotA.stamp)+' · Horário de BH'
+ if(!snapshotA)return 'Alertas indisponíveis. Tente novamente em instantes.'
+ const time=fmtA(snapshotA.stamp)+' · Horário de BH'
+ return issueA||ageA()>600?'Última atualização em '+time+'. Pode haver alterações ainda não recebidas.':'Dados de '+time
 }
-function listA(){return ageA()<=600?snapshotA?.items||[]:[]}
+function listA(){return snapshotA?.items||[]}
 function showA(scope=null){
  scopeA=scope
  paintDialog()
@@ -40,15 +41,15 @@ function showA(scope=null){
 }
 let lastCards=''
 function paintDialog(){
- const set=listA().filter(a=>scopeA==='geral'?generalA(a)&&validA(a,nowA()):scopeA?matchesA(a,scopeA):!a.periods.length||a.periods.some(([,hi])=>!hi||hi>nowA()))
+ const set=listA().filter(a=>scopeA==='geral'?generalA(a)&&validA(a,nowA()):scopeA?matchesA(a,scopeA):validA(a,nowA()))
  $('alertTitle').textContent=scopeA==='geral'?'Avisos gerais':scopeA?'Avisos da operação':'Alertas operacionais'
  $('alertStatus').textContent=statusA()
  const box=$('alertContent')
- const key=JSON.stringify([set,!!points,Object.keys(refs).length,ageA()>600])
+ const key=JSON.stringify([set,!!points,Object.keys(refs).length,!!snapshotA,issueA,ageA()>600])
  if(key===lastCards)return
  lastCards=key;box.replaceChildren()
  if(!points&&set.some(a=>a.targets.some(t=>t.stop)))getStops().then(()=>{if(dialogA.open)paintDialog()}).catch(()=>{})
- if(!set.length&&ageA()<=600)box.textContent='Nenhum alerta para exibir.'
+ if(!set.length&&snapshotA)box.textContent=issueA||ageA()>600?'Nenhum alerta vigente na última atualização.':'Nenhum alerta para exibir.'
  for(const a of set){
   const card=document.createElement('div')
   const critical=a.severity===4||[1,6,9].includes(a.effect)
@@ -121,7 +122,7 @@ function refreshA(){
   el.hidden=!count
   if(count){el.textContent=count===1?'1 aviso operacional':count+' avisos operacionais';el.onclick=()=>showA(scope)}
  }
- if(!openedA&&general.length&&!document.hidden&&!modal.open&&!dialogA.open&&!issueA){
+ if(!openedA&&general.length&&!document.hidden&&!modal.open&&!dialogA.open&&!loadingA){
   openedA=true;showA('geral')
  }
 }
@@ -129,12 +130,13 @@ async function syncA(){
  if(document.hidden||loadingA)return
  loadingA=true
  try{
-  if(!Object.keys(refs).length)[refs,dirs]=await getData('referencia')
+  if(!Object.keys(refs).length)getData('referencia').then(data=>{[refs,dirs]=data;refreshA()}).catch(()=>{})
   const r=await fetch('./alertas.json?t='+Math.floor(Date.now()/120000),{cache:'no-store',signal:AbortSignal.timeout(16000)})
   if(!r.ok)throw Error()
   const v=await r.json()
   if(v.pending){issueA=true;setTimeout(syncA,5000);return}
   if(!Array.isArray(v.items)||!v.stamp)throw Error()
+  if(snapshotA&&snapshotA.stamp>v.stamp){issueA=true;return}
   snapshotA=v;issueA=!!v.failed;save('lastAlerts',v)
  }catch{issueA=true}
  finally{lastA=Date.now();loadingA=false;refreshA()}
@@ -144,7 +146,7 @@ if(Array.isArray(prior?.items)&&prior.stamp){snapshotA=prior;issueA=true}
 bell.onclick=()=>showA()
 modal.addEventListener('close',refreshA)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){refreshA();if(Date.now()-lastA>=120000)syncA()}})
-setInterval(()=>{if(!document.hidden){refreshA();if(Date.now()-lastA>=120000)syncA()}},5000)
+setInterval(()=>{if(!document.hidden){refreshA();if(Date.now()-lastA>=120000)syncA()}},1000)
 window.addEventListener('online',syncA)
 syncA()
 new MutationObserver(records=>{
